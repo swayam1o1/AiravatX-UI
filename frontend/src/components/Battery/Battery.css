@@ -1,0 +1,24 @@
+.battery-component {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.battery-level {
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.battery-bar {
+  height: 30px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.battery-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80 0%, #22c55e 100%);
+  transition: width 0.3s ease;
+}

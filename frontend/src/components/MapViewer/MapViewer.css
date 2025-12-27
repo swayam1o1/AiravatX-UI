@@ -1,0 +1,54 @@
+.map-component {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  min-height: 500px;
+}
+
+.map-placeholder {
+  margin-top: 1rem;
+  min-height: 400px;
+}
+
+.map-grid {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 2rem;
+  min-height: 400px;
+  position: relative;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.robot-position {
+  font-size: 3rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.map-overlay {
+  text-align: center;
+  padding-top: 6rem;
+}
+
+.map-overlay p {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.map-info {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
