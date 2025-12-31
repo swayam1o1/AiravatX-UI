@@ -1,1 +1,13 @@
 # Placeholder
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
