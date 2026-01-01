@@ -1,5 +1,6 @@
 .battery-component {
   background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  transition: all 0.3s ease;
 }
 
 .battery-level {
@@ -7,6 +8,12 @@
   font-weight: bold;
   text-align: center;
   margin: 1rem 0;
+  transition: all 0.3s ease;
+}
+
+.battery-container {
+  position: relative;
+  margin-top: 1rem;
 }
 
 .battery-bar {
@@ -15,10 +22,80 @@
   border-radius: 15px;
   overflow: hidden;
   margin-top: 1rem;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .battery-fill {
   height: 100%;
   background: linear-gradient(90deg, #4ade80 0%, #22c55e 100%);
-  transition: width 0.3s ease;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+  border-radius: 15px;
+}
+
+/* Status indicator styles */
+.status-indicator {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.status-indicator.charging {
+  color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.1);
+}
+
+.status-indicator.discharging {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Pulse animation for charging */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.battery-fill.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Color overrides for different battery levels */
+.battery-fill {
+  /* This will be overridden by inline styles based on battery level */
+}
+
+/* Battery outline effect */
+.battery-bar::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 17px;
+  z-index: 0;
+}
+
+.battery-fill {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .battery-level {
+    font-size: 2.5rem;
+  }
 }
